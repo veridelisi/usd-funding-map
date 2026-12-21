@@ -11,13 +11,15 @@ from components.styles import render_header
 from sections.registry import SECTIONS
 
 render_header()
-selected = st.selectbox(
-    "Choose a transaction type",
-    list(SECTIONS),
-    index=None,
-    placeholder="Select a market or transaction…",
-    key="market",
-)
+with st.container(key="transaction_selector", border=True):
+    selected = st.selectbox(
+        "Choose a transaction type",
+        list(SECTIONS),
+        index=None,
+        placeholder="Select a market or transaction…",
+        key="market",
+    )
+    st.caption("Select an option to reveal the funding connections on the map below.")
 # Start with the institutional map only; load each market after selection.
 if selected is None:
     from components.market_map import draw_map
