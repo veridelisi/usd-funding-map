@@ -94,8 +94,12 @@ REPO_ROUTES = [
 
 @lru_cache(maxsize=24)
 def draw_map(selected):
-    active = TRANSACTIONS if selected == "All relationships" else {selected: TRANSACTIONS[selected]}
-    active_nodes = {n for _,pairs,_ in active.values() for pair in pairs for n in pair}
+    if selected is None:
+        active = {}
+        active_nodes = set(NODES)
+    else:
+        active = TRANSACTIONS if selected == "All relationships" else {selected: TRANSACTIONS[selected]}
+        active_nodes = {n for _,pairs,_ in active.values() for pair in pairs for n in pair}
     if selected == "Repo Market":
         active_nodes.update(key for key, (*_, group) in NODES.items()
                             if group in ("Intermediaries", "Investors", "Government"))

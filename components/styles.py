@@ -15,7 +15,7 @@ def render_header():
     <div class="map-intro">
     <div class="map-kicker">Veridelisi · Money markets</div>
     <h1>Mapping U.S. Dollar Funding</h1>
-    <p>Explore the Federal Reserve, onshore institutions and offshore dollar markets. Choose a transaction to highlight its connections.</p>
+    <p>Explore the Federal Reserve, onshore institutions and offshore dollar markets. Choose a transaction type below to reveal its connections.</p>
     </div>
     """, unsafe_allow_html=True)
     st.markdown("[VeriDelisi research dashboard](https://veridelisi.streamlit.app/) · [Research notes](https://veridelisi.substack.com/)")

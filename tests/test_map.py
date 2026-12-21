@@ -23,6 +23,14 @@ class MapTests(unittest.TestCase):
                 self.assertTrue(svg.tag.endswith("svg"))
                 self.assertEqual(svg.attrib["viewBox"], "0 0 1280 1140")
 
+    def test_initial_map_has_no_connections(self):
+        svg = ET.fromstring(draw_map(None))
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        self.assertEqual(svg.findall(".//svg:polyline", ns), [])
+        self.assertTrue(svg.findall(".//svg:text", ns))
+        selected = ET.fromstring(draw_map("Fed Funds Market"))
+        self.assertTrue(selected.findall(".//svg:polyline", ns))
+
     def test_registry_is_lazy(self):
         self.assertNotIn("services.reserve_data", sys.modules)
 

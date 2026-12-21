@@ -19,7 +19,7 @@ streamlit run app.py
 ## Architecture
 
 - `app.py` — thin launcher, navigation, and shared header.
-- `sections/` — 20 independent views. Only the active view is imported and rendered.
+- `sections/` — 20 independent views. The initial map has no relationship arrows. Only the selected view is imported and rendered.
 - `components/` — reusable SVG map, institutional metadata and presentation. Route and map generation use in-process LRU caching.
 - `services/` — public data connections and calculations. Reserve distribution is fetched only on demand, with cached source requests. The original FRED series registry and functions remain available for future data panels.
 - `tests/` — offline tests.

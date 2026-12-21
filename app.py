@@ -11,9 +11,19 @@ from components.styles import render_header
 from sections.registry import SECTIONS
 
 render_header()
-selected = st.selectbox("Transaction type", list(SECTIONS), key="market")
-# Only the active section is imported and rendered.
-import_module(SECTIONS[selected]).render()
+selected = st.selectbox(
+    "Choose a transaction type",
+    list(SECTIONS),
+    index=None,
+    placeholder="Select a market or transaction…",
+    key="market",
+)
+# Start with the institutional map only; load each market after selection.
+if selected is None:
+    from components.market_map import draw_map
+    st.image(draw_map(None), width="stretch")
+else:
+    import_module(SECTIONS[selected]).render()
 
 st.divider()
 st.caption("Engin Yılmaz · 2026 · Ankara")
