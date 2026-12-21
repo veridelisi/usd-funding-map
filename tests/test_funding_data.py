@@ -1,8 +1,9 @@
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 
-from services.funding_data import REGISTRY, parse_series, snapshot, spread_series
+from services.funding_data import REGISTRY, parse_series, snapshot, spread_series, fetch_latest_h41_deposits
 
 
 class FundingDataTests(unittest.TestCase):
@@ -11,6 +12,18 @@ class FundingDataTests(unittest.TestCase):
         self.assertEqual(data.iloc[0], 50)
         data = parse_series("observation_date,RRPONTSYD\n2026-01-07,500\n", REGISTRY["onrrp"])
         self.assertEqual(data.iloc[0], 500)
+
+    def test_h41_latest_shared_wednesday_and_units(self):
+        cfg_tga = REGISTRY["tga"]
+        cfg_other = REGISTRY["other_deposits"]
+        tga = parse_series("DATE,WDTGAL\n2026-12-09,823025\n2026-12-16,924399\n2026-12-23,900000\n", cfg_tga)
+        other = parse_series("DATE,WLODL\n2026-12-09,250000\n2026-12-16,255390\n2026-12-23,.\n", cfg_other)
+        with patch("services.funding_data.fetch_series", side_effect=[tga, other]) as fetch:
+            result = fetch_latest_h41_deposits()
+        self.assertEqual(result["date"], "2026-12-16")
+        self.assertAlmostEqual(result["tga"], 924.399)
+        self.assertAlmostEqual(result["other_deposits"], 255.390)
+        self.assertEqual([call.args[0].fred for call in fetch.call_args_list], ["WDTGAL", "WLODL"])
 
     def test_missing_and_lag(self):
         cfg = REGISTRY["reserves"]

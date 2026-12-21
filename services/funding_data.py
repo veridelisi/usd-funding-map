@@ -25,6 +25,8 @@ REGISTRY = {
                             "Reserve balances at Federal Reserve Banks, Wednesday level."),
     "tga": SeriesConfig("Treasury General Account", "WDTGAL", "$bn", 1000, "weekly", 1, "U.S. Treasury",
                        "Treasury's deposit account at the Fed, Wednesday level."),
+    "other_deposits": SeriesConfig("Other deposits", "WLODL", "$bn", 1000, "weekly", 1, "Other deposits",
+                                  "Other deposits at Federal Reserve Banks, Wednesday level."),
     "foreign": SeriesConfig("Foreign reverse repo", "WLRRAFOIAL", "$bn", 1000, "weekly", 1, "Foreign official",
                             "Reverse repos with foreign official and international accounts, Wednesday level."),
     "onrrp": SeriesConfig("ON RRP", "RRPONTSYD", "$bn", 1, "daily", 0, "Money markets",
@@ -103,3 +105,18 @@ def spread_series(snaps, left, right):
     # Match observation dates; do not forward-fill a missing rate.
     aligned = pd.concat([snaps[left]["hist"], snaps[right]["hist"]], axis=1, join="inner").dropna()
     return (aligned.iloc[:, 0] - aligned.iloc[:, 1]) * 100
+
+
+def fetch_latest_h41_deposits():
+    """Latest common published Wednesday values (billions of USD), via FRED CSV."""
+    tga = fetch_series(REGISTRY["tga"])
+    other = fetch_series(REGISTRY["other_deposits"])
+    aligned = pd.concat([tga, other], axis=1, join="inner").dropna().sort_index()
+    if aligned.empty:
+        raise ValueError("No common H.4.1 observation.")
+    latest = aligned.iloc[-1]
+    return {
+        "date": aligned.index[-1].date().isoformat(),
+        "tga": float(latest["WDTGAL"]),
+        "other_deposits": float(latest["WLODL"]),
+    }

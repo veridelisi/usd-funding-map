@@ -29,12 +29,39 @@ Solid red links identify banks’ reserve holdings. Dashed red links illustrate 
 
 import streamlit as st
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_h41_deposits():
+    from services.funding_data import fetch_latest_h41_deposits
+
+    return fetch_latest_h41_deposits()
+
+
+def render_h41_deposits():
+    st.markdown("**Non-reserve deposits at the Federal Reserve (H.4.1)**")
+    try:
+        with st.spinner("Loading the latest H.4.1 balances…"):
+            data = load_h41_deposits()
+    except Exception:
+        st.warning("H.4.1 deposit data could not be loaded. Please try again later.")
+        return
+    cols = st.columns(2)
+    cols[0].metric("Treasury General Account (TGA)", f'{data["tga"]:,.3f}B USD')
+    cols[1].metric("Other Deposits", f'{data["other_deposits"]:,.3f}B USD')
+    st.caption(f'Wednesday level: {data["date"]} · Separate Fed liabilities, not included in bank reserves.')
+    st.markdown("[Federal Reserve H.4.1](https://www.federalreserve.gov/releases/h41/current/) · "
+                "[FRED: WDTGAL](https://fred.stlouisfed.org/series/WDTGAL) · "
+                "[FRED: WLODL](https://fred.stlouisfed.org/series/WLODL)")
+
+
 def render_reserve_data():
     st.markdown("### Latest published reserve data")
     st.caption("Latest published reports. These figures are not intraday.")
-    if not st.toggle("Load latest reserve distribution", key="reserve_distribution_loaded"):
+    if not st.toggle("Load latest reserve and deposit data", key="reserve_distribution_loaded"):
         st.caption("Load the FDIC and Fed reports on demand.")
         return
+    render_h41_deposits()
+
+    st.markdown("**Bank reserve distribution**")
     from services.reserve_data import load_reserve_snapshot
 
     try:

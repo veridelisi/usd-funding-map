@@ -26,7 +26,7 @@ streamlit run app.py
 
 ## Interpretation and data
 
-The schematic illustrates selected institutional relationships, not transaction values. Cash flows, securities transfers, and exchange directions are identified in the descriptions. Reserve distribution uses the latest published FDIC and Federal Reserve Table 4.30 observations; dates may differ. Insured bank reserves use FDIC CHFRB where available and CHBALI as a fallback, which may include balances other than Federal Reserve balances. The combined figure excludes credit unions and is not the complete Fed reserve aggregate.
+The schematic illustrates selected institutional relationships, not transaction values. Cash flows, securities transfers, and exchange directions are identified in the descriptions. Reserve distribution uses the latest published FDIC and Federal Reserve Table 4.30 observations; dates may differ. Insured bank reserves use FDIC CHFRB where available and CHBALI as a fallback, which may include balances other than Federal Reserve balances. The combined figure excludes credit unions and is not the complete Fed reserve aggregate. TGA (WDTGAL) and other deposits (WLODL) use the latest common Wednesday observation from the Federal Reserve H.4.1 release via FRED public CSV downloads and are reported separately in billions of USD.
 
 The application uses public data endpoints and requires no username or API key. Never commit credentials; put future service secrets in Streamlit Community Cloud Secrets, with a local untracked `.streamlit/secrets.toml` for development.
 
