@@ -40,8 +40,8 @@ class MapTests(unittest.TestCase):
         self.assertEqual(treasury_to_tga[0].get("marker-end"), "url(#context)")
         self.assertEqual(treasury_to_tga[0].get("stroke"), "#87918d")
         funding_routes = (
-            "555,970 555,960 375,960 375,255 480,255 480,230",
-            "900,980 900,955 950,955 950,255 870,255 870,230",
+            "555,970 555,960 375,960 375,248 640,248 640,230",
+            "900,980 900,955 950,955 950,248 670,248 670,230",
         )
         self.assertEqual(len([a for a in arrows if a.get("stroke-dasharray") == "6 5"]), 2)
         group_box = [r for r in svg.findall(".//svg:rect", ns)

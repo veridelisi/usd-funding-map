@@ -144,9 +144,9 @@ def draw_map(selected):
                     # One contextual arrow from the shared FHLB/GSE group.
                     ([(362,1010),(350,1010),(350,985),(315,985)], "context"),
                     ([(850,980),(850,905),(335,905),(335,820),(315,820)], "context"),
-                    # Each funding/payment channel ends at the banks' shared boundary.
-                    ([(555,970),(555,960),(375,960),(375,255),(480,255),(480,230)], "indirect"),
-                    ([(900,980),(900,955),(950,955),(950,255),(870,255),(870,230)], "indirect"),
+                    # Both funding/payment arrows meet the center of the shared bank boundary.
+                    ([(555,970),(555,960),(375,960),(375,248),(640,248),(640,230)], "indirect"),
+                    ([(900,980),(900,955),(950,955),(950,248),(670,248),(670,230)], "indirect"),
                 ])
             else:
                 # Keep the original routes in the all-relationships overview.
