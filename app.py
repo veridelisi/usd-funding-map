@@ -7,13 +7,13 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-from components.styles import render_header
+from components.styles import render_header, render_footer
 from sections.registry import SECTIONS
 
 render_header()
 with st.container(key="transaction_selector", border=True):
     selected = st.selectbox(
-        "Choose a transaction type",
+        "Choose a transaction type 👇",
         list(SECTIONS),
         index=None,
         placeholder="Select a market or transaction…",
@@ -27,5 +27,4 @@ if selected is None:
 else:
     import_module(SECTIONS[selected]).render()
 
-st.divider()
-st.caption("Engin Yılmaz · 2026 · Ankara")
+render_footer()

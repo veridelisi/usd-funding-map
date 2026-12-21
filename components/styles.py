@@ -34,6 +34,10 @@ def render_header():
         box-shadow: 0 0 0 3px rgba(40,117,104,.20);
     }
     .map-detail {border-left:3px solid #54867a;padding:10px 14px;margin:8px 0 16px;background:rgba(84,134,122,.09);border-radius:3px;}
+    .map-footer {text-align:center; padding: 8px 0 18px; line-height:1.8; color:#54635e;}
+    .map-footer a {color:#287568; font-weight:600; text-decoration:none;}
+    .map-footer a:hover {text-decoration:underline;}
+    .map-footer .signature {font-size:.85rem; margin-top:5px;}
     </style>
     <div class="map-intro">
     <div class="map-kicker">Veridelisi · Money markets</div>
@@ -41,4 +45,14 @@ def render_header():
     <p>Explore the Federal Reserve, onshore institutions and offshore dollar markets.</p>
     </div>
     """, unsafe_allow_html=True)
-    st.markdown("[VeriDelisi research dashboard](https://veridelisi.streamlit.app/) · [Research notes](https://veridelisi.substack.com/)")
+
+def render_footer():
+    st.divider()
+    st.markdown("""
+    <div class="map-footer">
+      <a href="https://veridelisi.streamlit.app/" target="_blank" rel="noopener noreferrer">VeriDelisi research dashboard</a>
+      ·
+      <a href="https://veridelisi.substack.com/" target="_blank" rel="noopener noreferrer">Research notes</a>
+      <div class="signature">Engin Yılmaz · 2026 · Ankara</div>
+    </div>
+    """, unsafe_allow_html=True)
