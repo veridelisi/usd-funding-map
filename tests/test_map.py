@@ -39,11 +39,18 @@ class MapTests(unittest.TestCase):
         self.assertEqual(len(treasury_to_tga), 1)
         self.assertEqual(treasury_to_tga[0].get("marker-end"), "url(#context)")
         self.assertEqual(treasury_to_tga[0].get("stroke"), "#87918d")
-        treasury_payment_routes = (
-            "900,980 900,955 950,955 950,190 930,190",
-            "950,340 515,340 515,220",
+        funding_routes = (
+            "410,980 410,960 375,960 375,255 480,255 480,230",
+            "900,980 900,955 950,955 950,255 870,255 870,230",
         )
-        for route in treasury_payment_routes:
+        self.assertEqual(len([a for a in arrows if a.get("stroke-dasharray") == "6 5"]), 2)
+        group_box = [r for r in svg.findall(".//svg:rect", ns)
+                     if (r.get("x"), r.get("y"), r.get("width"), r.get("height")) == ("370", "150", "570", "80")]
+        self.assertEqual(len(group_box), 1)
+        other_deposit_routes = [a for a in arrows if a.get("stroke") == "#87918d"]
+        self.assertEqual(len(other_deposit_routes), 2)
+        self.assertTrue(any(a.get("points") == "362,1010 350,1010 350,985 315,985" for a in other_deposit_routes))
+        for route in funding_routes:
             payment = [arrow for arrow in arrows if arrow.get("points") == route]
             self.assertEqual(len(payment), 1)
             self.assertEqual(payment[0].get("stroke"), "#b54c50")

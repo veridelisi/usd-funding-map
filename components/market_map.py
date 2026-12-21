@@ -128,6 +128,9 @@ def draw_map(selected):
         svg.append(label(655 if y != 350 else 650,y+25,[title],17,700))
     # Group FHLBs and other GSEs separately from the Treasury.
     svg.append('<rect x="362" y="970" width="386" height="80" fill="none" stroke="#687e78" stroke-width="1.5" stroke-dasharray="5 4"/>')
+    if selected == "Reserve balances":
+        # Banks and foreign-bank branches hold reserves; dealers remain outside this subgroup.
+        svg.append('<rect x="370" y="150" width="570" height="80" fill="none" stroke="#687e78" stroke-width="1.5" stroke-dasharray="5 4"/>')
     for i,(name,(color,pairs,_)) in enumerate(active.items()):
         if name == "Reserve balances":
             active_nodes.update(("fhlb","gse","other_dep"))
@@ -135,21 +138,24 @@ def draw_map(selected):
             reserve_routes = [
                 ([(380,190),(365,190),(365,170),(335,170),(335,165),(315,165)], "direct"),
                 ([(810,160),(810,140),(345,140),(345,200),(315,200)], "direct"),
-                ([(384,980),(375,980),(375,235),(480,235),(480,220)], "indirect"),
-                ([(375,235),(810,235),(810,220)], "indirect"),
-                ([(370,1010),(350,1010),(350,985),(315,985)], "context"),
-                ([(650,1040),(650,1070),(340,1070),(340,1000),(315,1000)], "context"),
             ]
             if selected == "Reserve balances":
-                # Treasury's operating deposit is distinct from bank reserves.
-                # The all-relationships view already has its own Treasury cash account route.
                 active_nodes.update(("treasury", "tga"))
                 reserve_routes.extend([
+                    # One contextual arrow from the shared FHLB/GSE group.
+                    ([(362,1010),(350,1010),(350,985),(315,985)], "context"),
                     ([(850,980),(850,905),(335,905),(335,820),(315,820)], "context"),
-                    # Treasury payments through the banking system: separate
-                    # from the FHLB route and from the Treasury's own TGA deposit.
-                    ([(900,980),(900,955),(950,955),(950,190),(930,190)], "indirect"),
-                    ([(950,340),(515,340),(515,220)], "indirect"),
+                    # Each funding/payment channel ends at the banks' shared boundary.
+                    ([(410,980),(410,960),(375,960),(375,255),(480,255),(480,230)], "indirect"),
+                    ([(900,980),(900,955),(950,955),(950,255),(870,255),(870,230)], "indirect"),
+                ])
+            else:
+                # Keep the original routes in the all-relationships overview.
+                reserve_routes.extend([
+                    ([(384,980),(375,980),(375,235),(480,235),(480,220)], "indirect"),
+                    ([(375,235),(810,235),(810,220)], "indirect"),
+                    ([(370,1010),(350,1010),(350,985),(315,985)], "context"),
+                    ([(650,1040),(650,1070),(340,1070),(340,1000),(315,1000)], "context"),
                 ])
             for route, kind in reserve_routes:
                 points = " ".join(f"{x},{y}" for x,y in route)
