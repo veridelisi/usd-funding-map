@@ -47,6 +47,10 @@ class MapTests(unittest.TestCase):
         group_box = [r for r in svg.findall(".//svg:rect", ns)
                      if (r.get("x"), r.get("y"), r.get("width"), r.get("height")) == ("370", "150", "570", "80")]
         self.assertEqual(len(group_box), 1)
+        reserve_arrows = [a for a in arrows if a.get("stroke") == "#b54c50" and not a.get("stroke-dasharray")]
+        self.assertEqual(len(reserve_arrows), 1)
+        self.assertEqual(reserve_arrows[0].get("points"), "370,190 315,190")
+        self.assertEqual(reserve_arrows[0].get("marker-end"), "url(#a0)")
         other_deposit_routes = [a for a in arrows if a.get("stroke") == "#87918d"]
         self.assertEqual(len(other_deposit_routes), 2)
         self.assertTrue(any(a.get("points") == "362,1010 350,1010 350,985 315,985" for a in other_deposit_routes))

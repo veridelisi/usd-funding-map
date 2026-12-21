@@ -135,13 +135,12 @@ def draw_map(selected):
         if name == "Reserve balances":
             active_nodes.update(("fhlb","gse","other_dep"))
             routes = []
-            reserve_routes = [
-                ([(380,190),(365,190),(365,170),(335,170),(335,165),(315,165)], "direct"),
-                ([(810,160),(810,140),(345,140),(345,200),(315,200)], "direct"),
-            ]
+            reserve_routes = []
             if selected == "Reserve balances":
                 active_nodes.update(("treasury", "tga"))
                 reserve_routes.extend([
+                    # One reserve-holding arrow originates at the shared bank boundary.
+                    ([(370,190),(315,190)], "direct"),
                     # One contextual arrow from the shared FHLB/GSE group.
                     ([(362,1010),(350,1010),(350,985),(315,985)], "context"),
                     ([(850,980),(850,905),(335,905),(335,820),(315,820)], "context"),
@@ -152,6 +151,8 @@ def draw_map(selected):
             else:
                 # Keep the original routes in the all-relationships overview.
                 reserve_routes.extend([
+                    ([(380,190),(365,190),(365,170),(335,170),(335,165),(315,165)], "direct"),
+                    ([(810,160),(810,140),(345,140),(345,200),(315,200)], "direct"),
                     ([(384,980),(375,980),(375,235),(480,235),(480,220)], "indirect"),
                     ([(375,235),(810,235),(810,220)], "indirect"),
                     ([(370,1010),(350,1010),(350,985),(315,985)], "context"),
