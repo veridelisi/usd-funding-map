@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 from components.styles import render_header, render_footer
-from components.market_map import draw_map  # shared map module, watched on every app run
+from components.market_map import draw_map  # reserve group-boundary routing update
 from sections.registry import SECTIONS
 
 render_header()
