@@ -50,9 +50,9 @@ def render_h41_deposits():
         st.warning("H.4.1 deposit data could not be loaded. Please try again later.")
         return
     cols = st.columns(2)
-    cols[0].metric("Treasury General Account (TGA)", f'{data["tga"]:,.3f}B USD')
-    cols[1].metric("Other Deposits", f'{data["other_deposits"]:,.3f}B USD')
-    st.caption(f'Wednesday level: {data["date"]} · Separate Fed liabilities, not included in bank reserves.')
+    cols[0].metric("Treasury General Account (TGA)", f'{data["tga"]:,.0f}B USD')
+    cols[1].metric("Other Deposits", f'{data["other_deposits"]:,.0f}B USD')
+    st.caption(f'Wednesday level: {data["date"]} · Rounded to the nearest USD billion. Separate Fed liabilities, not included in bank reserves.')
     st.markdown("[Federal Reserve H.4.1](https://www.federalreserve.gov/releases/h41/current/) · "
                 "[FRED: WDTGAL](https://fred.stlouisfed.org/series/WDTGAL) · "
                 "[FRED: WLODL](https://fred.stlouisfed.org/series/WLODL)")
