@@ -16,7 +16,7 @@ for key,y,title in [
     node(key,30,y,title,"Fed assets",140)
 for key,y,title in [
     ("reserves",150,"Reserve balances"),
-    ("notes",310,"Federal Reserve notes"),
+    ("notes",310,"Currency in circulation"),
     ("rrp",470,"Reverse repurchase agreements"),
     ("foreign_repo",630,"Foreign repo pool"),
     ("tga",790,"Treasury General Account"),
