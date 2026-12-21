@@ -11,12 +11,12 @@ Reserve balances are deposits held by eligible depository institutions at Federa
 - **U.S. banks and U.S. branches of foreign banks** hold reserve balances at the Fed. Eligible institutions earn interest on reserve balances (IORB).
 - **Federal Home Loan Banks (FHLBs)** can hold deposits at the Fed and provide funding to banks through federal funds lending and collateralized advances. Their own Fed deposits are classified separately from depository institutions’ reserve balances and do not earn IORB.
 - **Fannie Mae and Freddie Mac** may hold deposits classified as other deposits at the Fed. They are shown with FHLBs for that accounting connection. Their inclusion does not imply that they are major federal funds lenders.
-- **U.S. Treasury** holds its operating cash in the Treasury General Account (TGA), a separate Federal Reserve liability. All else equal, an increase in the TGA reduces bank reserves, while a decrease increases them.
+- **U.S. Treasury** holds its operating cash in the Treasury General Account (TGA), a separate Federal Reserve liability. Treasury spending through bank accounts can transfer balances from the TGA into depository institutions' reserve accounts. All else equal, an increase in the TGA reduces bank reserves, while a decrease increases them. These fiscal payments are not loans from Treasury to banks.
 - **The Federal Reserve** records bank reserves, other deposits and the TGA as distinct liabilities.
 
 ### How to read the arrows
 
-Solid red links identify banks’ reserve holdings. Dashed red links illustrate possible FHLB funding to banks. When funds move from an FHLB’s own Fed deposit account to a bank’s reserve account, bank reserves can rise as other deposits fall. Transfers between banks redistribute reserves without changing their aggregate level. Gray links show other deposits at the Fed and the Treasury's account, not bank reserve holdings. The diagram is conceptual and does not show actual transactions or amounts.
+Solid red links identify banks’ reserve holdings. Dashed red links illustrate possible FHLB funding to banks and Treasury spending through the banking system. When funds move from an FHLB’s own Fed deposit account to a bank’s reserve account, bank reserves can rise as other deposits fall. Transfers between banks redistribute reserves without changing their aggregate level. Gray links show other deposits at the Fed and the Treasury's account, not bank reserve holdings. The diagram is conceptual and does not show actual transactions or amounts.
 
 ### Further reading
 

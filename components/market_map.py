@@ -144,9 +144,13 @@ def draw_map(selected):
                 # Treasury's operating deposit is distinct from bank reserves.
                 # The all-relationships view already has its own Treasury cash account route.
                 active_nodes.update(("treasury", "tga"))
-                reserve_routes.append(
-                    ([(850,980),(850,905),(335,905),(335,820),(315,820)], "context")
-                )
+                reserve_routes.extend([
+                    ([(850,980),(850,905),(335,905),(335,820),(315,820)], "context"),
+                    # Treasury payments through the banking system: separate
+                    # from the FHLB route and from the Treasury's own TGA deposit.
+                    ([(900,980),(900,955),(950,955),(950,190),(930,190)], "indirect"),
+                    ([(950,340),(515,340),(515,220)], "indirect"),
+                ])
             for route, kind in reserve_routes:
                 points = " ".join(f"{x},{y}" for x,y in route)
                 stroke = "#87918d" if kind == "context" else color

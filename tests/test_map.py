@@ -39,6 +39,16 @@ class MapTests(unittest.TestCase):
         self.assertEqual(len(treasury_to_tga), 1)
         self.assertEqual(treasury_to_tga[0].get("marker-end"), "url(#context)")
         self.assertEqual(treasury_to_tga[0].get("stroke"), "#87918d")
+        treasury_payment_routes = (
+            "900,980 900,955 950,955 950,190 930,190",
+            "950,340 515,340 515,220",
+        )
+        for route in treasury_payment_routes:
+            payment = [arrow for arrow in arrows if arrow.get("points") == route]
+            self.assertEqual(len(payment), 1)
+            self.assertEqual(payment[0].get("stroke"), "#b54c50")
+            self.assertEqual(payment[0].get("stroke-dasharray"), "6 5")
+            self.assertEqual(payment[0].get("marker-end"), "url(#a0)")
         # Neither the Treasury nor TGA label should be in a muted SVG group.
         for group in svg.findall(".//svg:g", ns):
             self.assertNotIn(" ".join(group.itertext()), ("U.S. Treasury", "Treasury General Account"))

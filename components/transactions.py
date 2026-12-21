@@ -55,7 +55,7 @@ NODES["fcb"] = (1000, 130, 240, 220, NODES["fcb"][4], "Offshore")
 # Each pair follows the cash leg unless the description says otherwise.
 TRANSACTIONS = {
     "Reserve balances": ("#b54c50", [("usbank","reserves"),("usbranch","reserves")],
-        "Solid red arrows show depository institutions' reserve balances at the Fed. Dashed arrows show possible FHLB funding to banks via fed funds or advances. Gray arrows show FHLB and Fannie/Freddie deposits classified as other deposits, and the U.S. Treasury's deposit account (TGA)."),
+        "Solid red arrows show depository institutions' reserve balances at the Fed. Dashed red arrows show possible FHLB funding via fed funds or advances and Treasury payments through banks. Gray arrows show FHLB and Fannie/Freddie deposits classified as other deposits, and the U.S. Treasury's deposit account (TGA)."),
     "Repo Market": ("#294c5b", [
         ("repo_assets","dealer"),("usbank","dealer"),("usbranch","dealer"),
         ("govmmf","dealer"),("primemmf","dealer"),

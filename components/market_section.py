@@ -19,7 +19,7 @@ def render_market(selected, explanation=None, extra=None):
     if selected == "Fed Repo":
         st.caption("Solid blue · Domestic standing repo, ending at the eligible Banks and Dealers group. These are illustrative channels.")
     elif selected == "Reserve balances":
-        st.caption("Solid red · Depository reserve balances. Dashed red · Possible FHLB funding to banks. Gray · Other deposits at the Fed and the Treasury General Account (TGA). These are illustrative channels.")
+        st.caption("Solid red · Depository reserve balances. Dashed red · Possible FHLB funding and Treasury payments through banks. Gray · Other deposits at the Fed and the Treasury General Account (TGA). These are illustrative channels.")
     else:
         st.caption("Illustrative relationships without amounts. Arrows follow cash unless the transaction description specifies securities or an exchange.")
 
