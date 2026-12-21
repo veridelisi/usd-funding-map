@@ -1,0 +1,39 @@
+# USD Funding Map
+
+An independent Streamlit research application by Engin Yılmaz, migrated from the original [VeriDelisi dashboard](https://veridelisi.streamlit.app/USD_Funding_Map).
+
+## Deploy on Streamlit Community Cloud
+
+- Repository: `veridelisi/usd-funding-map`
+- Branch: `main`
+- Main file path: `app.py`
+- No Streamlit secrets are required for the existing public FDIC, Federal Reserve and FRED data endpoints.
+
+Use Python 3.12 if prompted. Locally:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Architecture
+
+- `app.py` — thin launcher, navigation, and shared header.
+- `sections/` — 20 independent views. Only the active view is imported and rendered.
+- `components/` — reusable SVG map, institutional metadata and presentation. Route and map generation use in-process LRU caching.
+- `services/` — public data connections and calculations. Reserve distribution is fetched only on demand, with cached source requests. The original FRED series registry and functions remain available for future data panels.
+- `tests/` — offline tests.
+
+## Interpretation and data
+
+The schematic illustrates selected institutional relationships, not transaction values. Cash flows, securities transfers, and exchange directions are identified in the descriptions. Reserve distribution uses the latest published FDIC and Federal Reserve Table 4.30 observations; dates may differ. Insured bank reserves use FDIC CHFRB where available and CHBALI as a fallback, which may include balances other than Federal Reserve balances. The combined figure excludes credit unions and is not the complete Fed reserve aggregate.
+
+The application uses public data endpoints and requires no username or API key. Never commit credentials; put future service secrets in Streamlit Community Cloud Secrets, with a local untracked `.streamlit/secrets.toml` for development.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Source: `veridelisi/fedbalancesheet-reserves` (original `usd-funding-map/` and shared reserve module), Apache 2.0. The original deployed app is not modified.

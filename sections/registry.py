@@ -1,0 +1,23 @@
+"""Navigation registry; importing this module does not import market sections."""
+SECTIONS = {
+    "All relationships": "sections.overview",
+    "Reserve balances": "sections.reserve_balances",
+    "Repo Market": "sections.usd_repo_market",
+    "Fed Funds Market": "sections.fed_funds_market",
+    "Fed Repo": "sections.fed_repo",
+    "Fed Reverse Repo": "sections.fed_reverse_repo",
+    "Foreign repo pool": "sections.foreign_repo_pool",
+    "Treasury cash account": "sections.treasury_cash_account",
+    "Fed securities purchases": "sections.fed_securities_purchases",
+    "Discount window": "sections.discount_window",
+    "Central bank dollar swaps": "sections.central_bank_dollar_swaps",
+    "Commercial paper": "sections.commercial_paper",
+    "U.S. dollar deposits": "sections.us_dollar_deposits",
+    "Eurodollar deposits": "sections.eurodollar_deposits",
+    "Foreign exchange swaps": "sections.foreign_exchange_swaps",
+    "Securities lending": "sections.securities_lending",
+    "FHLB advances": "sections.fhlb_advances",
+    "Treasury securities": "sections.treasury_securities",
+    "Agency MBS": "sections.agency_mbs",
+    "Other Fed deposits": "sections.other_fed_deposits",
+}
