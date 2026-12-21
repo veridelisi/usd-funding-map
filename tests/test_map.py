@@ -31,6 +31,21 @@ class MapTests(unittest.TestCase):
         selected = ET.fromstring(draw_map("Fed Funds Market"))
         self.assertTrue(selected.findall(".//svg:polyline", ns))
 
+    def test_reserve_map_shows_treasury_tga_context(self):
+        svg = ET.fromstring(draw_map("Reserve balances"))
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        arrows = svg.findall(".//svg:polyline", ns)
+        treasury_to_tga = [arrow for arrow in arrows if arrow.get("points") == "850,980 850,905 335,905 335,820 315,820"]
+        self.assertEqual(len(treasury_to_tga), 1)
+        self.assertEqual(treasury_to_tga[0].get("marker-end"), "url(#context)")
+        self.assertEqual(treasury_to_tga[0].get("stroke"), "#87918d")
+        # Neither the Treasury nor TGA label should be in a muted SVG group.
+        for group in svg.findall(".//svg:g", ns):
+            self.assertNotIn(" ".join(group.itertext()), ("U.S. Treasury", "Treasury General Account"))
+        overview = ET.fromstring(draw_map("All relationships"))
+        self.assertFalse(any(arrow.get("points") == treasury_to_tga[0].get("points")
+                             for arrow in overview.findall(".//svg:polyline", ns)))
+
     def test_registry_is_lazy(self):
         self.assertNotIn("services.reserve_data", sys.modules)
 

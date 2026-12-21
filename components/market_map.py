@@ -140,6 +140,13 @@ def draw_map(selected):
                 ([(370,1010),(350,1010),(350,985),(315,985)], "context"),
                 ([(650,1040),(650,1070),(340,1070),(340,1000),(315,1000)], "context"),
             ]
+            if selected == "Reserve balances":
+                # Treasury's operating deposit is distinct from bank reserves.
+                # The all-relationships view already has its own Treasury cash account route.
+                active_nodes.update(("treasury", "tga"))
+                reserve_routes.append(
+                    ([(850,980),(850,905),(335,905),(335,820),(315,820)], "context")
+                )
             for route, kind in reserve_routes:
                 points = " ".join(f"{x},{y}" for x,y in route)
                 stroke = "#87918d" if kind == "context" else color
