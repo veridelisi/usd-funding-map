@@ -7,7 +7,7 @@ An independent Streamlit research application by Engin Yılmaz, migrated from th
 - Repository: `veridelisi/usd-funding-map`
 - Branch: `main`
 - Main file path: `app.py`
-- No Streamlit secrets are required for the existing public FDIC, Federal Reserve and FRED data endpoints.
+- Add the same FRED API key from the original VeriDelisi app to Streamlit Community Cloud Secrets as `API_KEY` or `FRED_API_KEY`. The FDIC and Fed Table 4.30 data do not require a key.
 
 Use Python 3.12 if prompted. Locally:
 
@@ -26,9 +26,9 @@ streamlit run app.py
 
 ## Interpretation and data
 
-The schematic illustrates selected institutional relationships, not transaction values. Cash flows, securities transfers, and exchange directions are identified in the descriptions. Reserve distribution uses the latest published FDIC and Federal Reserve Table 4.30 observations; dates may differ. Insured bank reserves use FDIC CHFRB where available and CHBALI as a fallback, which may include balances other than Federal Reserve balances. The combined figure excludes credit unions and is not the complete Fed reserve aggregate. TGA (WDTGAL) and other deposits (WLODL) use the latest common Wednesday observation from the Federal Reserve H.4.1 release via FRED public CSV downloads and are reported separately in billions of USD.
+The schematic illustrates selected institutional relationships, not transaction values. Cash flows, securities transfers, and exchange directions are identified in the descriptions. Reserve distribution uses the latest published FDIC and Federal Reserve Table 4.30 observations; dates may differ. Insured bank reserves use FDIC CHFRB where available and CHBALI as a fallback, which may include balances other than Federal Reserve balances. The combined figure excludes credit unions and is not the complete Fed reserve aggregate. TGA (WDTGAL) and other deposits (WLODL) use the latest common Wednesday observation from the Federal Reserve H.4.1 release via FRED's official JSON observations API and are reported separately in billions of USD.
 
-The application uses public data endpoints and requires no username or API key. Never commit credentials; put future service secrets in Streamlit Community Cloud Secrets, with a local untracked `.streamlit/secrets.toml` for development.
+The public FDIC and Fed Table 4.30 endpoints require no username. The H.4.1 section uses the original VeriDelisi FRED API secret. Never commit credentials; put the key in Streamlit Community Cloud Secrets, or a local untracked `.streamlit/secrets.toml` for development.
 
 ## Tests
 

@@ -1,9 +1,9 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import pandas as pd
 
-from services.funding_data import REGISTRY, parse_series, snapshot, spread_series, fetch_latest_h41_deposits
+from services.funding_data import REGISTRY, parse_series, snapshot, spread_series, fetch_latest_h41_deposits, FredDataError
 
 
 class FundingDataTests(unittest.TestCase):
@@ -14,16 +14,31 @@ class FundingDataTests(unittest.TestCase):
         self.assertEqual(data.iloc[0], 500)
 
     def test_h41_latest_shared_wednesday_and_units(self):
-        cfg_tga = REGISTRY["tga"]
-        cfg_other = REGISTRY["other_deposits"]
-        tga = parse_series("DATE,WDTGAL\n2026-12-09,823025\n2026-12-16,924399\n2026-12-23,900000\n", cfg_tga)
-        other = parse_series("DATE,WLODL\n2026-12-09,250000\n2026-12-16,255390\n2026-12-23,.\n", cfg_other)
-        with patch("services.funding_data.fetch_series", side_effect=[tga, other]) as fetch:
-            result = fetch_latest_h41_deposits()
+        def response(rows):
+            return Mock(status_code=200, **{"json.return_value": {"observations": [
+                {"date": date, "value": value} for date, value in rows
+            ]}})
+        tga = response([("2026-12-23", "900000"), ("2026-12-16", "924399"), ("2026-12-09", "823025")])
+        other = response([("2026-12-23", "."), ("2026-12-16", "255390"), ("2026-12-09", "250000")])
+        with patch("services.funding_data.requests.get", side_effect=[tga, other]) as fetch:
+            result = fetch_latest_h41_deposits("test-key")
         self.assertEqual(result["date"], "2026-12-16")
         self.assertAlmostEqual(result["tga"], 924.399)
         self.assertAlmostEqual(result["other_deposits"], 255.390)
-        self.assertEqual([call.args[0].fred for call in fetch.call_args_list], ["WDTGAL", "WLODL"])
+        self.assertEqual([call.kwargs["params"]["series_id"] for call in fetch.call_args_list], ["WDTGAL", "WLODL"])
+        self.assertTrue(all(call.args[0] == "https://api.stlouisfed.org/fred/series/observations"
+                            for call in fetch.call_args_list))
+
+    def test_h41_missing_or_invalid_key_safe_error(self):
+        with patch("services.funding_data.requests.get") as fetch:
+            with self.assertRaisesRegex(FredDataError, "API key is not configured"):
+                fetch_latest_h41_deposits(None)
+            fetch.assert_not_called()
+            fetch.return_value = Mock(status_code=400)
+            with self.assertRaises(FredDataError) as caught:
+                fetch_latest_h41_deposits("test-key")
+            self.assertIn("HTTP 400", str(caught.exception))
+            self.assertNotIn("test-key", str(caught.exception))
 
     def test_missing_and_lag(self):
         cfg = REGISTRY["reserves"]

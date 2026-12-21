@@ -31,16 +31,21 @@ import streamlit as st
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_h41_deposits():
-    from services.funding_data import fetch_latest_h41_deposits
+    from services.funding_data import fetch_latest_h41_deposits, get_fred_api_key
 
-    return fetch_latest_h41_deposits()
+    return fetch_latest_h41_deposits(get_fred_api_key())
 
 
 def render_h41_deposits():
+    from services.funding_data import FredDataError
+
     st.markdown("**Non-reserve deposits at the Federal Reserve (H.4.1)**")
     try:
         with st.spinner("Loading the latest H.4.1 balances…"):
             data = load_h41_deposits()
+    except FredDataError as exc:
+        st.warning(str(exc))
+        return
     except Exception:
         st.warning("H.4.1 deposit data could not be loaded. Please try again later.")
         return

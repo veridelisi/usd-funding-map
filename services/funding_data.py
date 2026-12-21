@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from io import StringIO
 from zoneinfo import ZoneInfo
 from datetime import datetime
+import os
 
 import pandas as pd
 import requests
@@ -107,13 +108,79 @@ def spread_series(snaps, left, right):
     return (aligned.iloc[:, 0] - aligned.iloc[:, 1]) * 100
 
 
-def fetch_latest_h41_deposits():
-    """Latest common published Wednesday values (billions of USD), via FRED CSV."""
-    tga = fetch_series(REGISTRY["tga"])
-    other = fetch_series(REGISTRY["other_deposits"])
+class FredDataError(RuntimeError):
+    """Safe-to-display FRED error; never includes an API key or request URL."""
+
+
+def get_fred_api_key():
+    """Read the same secret names as the original VeriDelisi app."""
+    import streamlit as st
+
+    keys = ("API_KEY", "FRED_API_KEY")
+    try:
+        for key in keys:
+            value = st.secrets.get(key)
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+        for section in st.secrets.values():
+            if hasattr(section, "get"):
+                for key in keys:
+                    value = section.get(key) or section.get(key.lower())
+                    if isinstance(value, str) and value.strip():
+                        return value.strip()
+    except Exception:
+        # Streamlit raises if no secrets file is configured.
+        pass
+    for key in keys:
+        value = os.getenv(key)
+        if value and value.strip():
+            return value.strip()
+    return None
+
+
+def fetch_recent_fred_series(cfg, api_key):
+    """Fetch recent observations via the official FRED JSON API."""
+    if not api_key:
+        raise FredDataError("FRED API key is not configured. Add API_KEY or FRED_API_KEY to Streamlit Secrets.")
+
+    try:
+        response = requests.get(
+            "https://api.stlouisfed.org/fred/series/observations",
+            params={
+                "series_id": cfg.fred, "api_key": api_key, "file_type": "json",
+                "sort_order": "desc", "limit": 12,
+            },
+            timeout=20, allow_redirects=False,
+        )
+    except requests.RequestException:
+        raise FredDataError(f"FRED API connection failed for {cfg.fred}.") from None
+
+    if response.status_code != 200:
+        hint = " Check the API key in Streamlit Secrets." if response.status_code in (400, 401, 403) else ""
+        raise FredDataError(f"FRED API returned HTTP {response.status_code} for {cfg.fred}.{hint}")
+
+    try:
+        frame = pd.DataFrame(response.json()["observations"])
+        dates = pd.to_datetime(frame["date"], errors="coerce")
+        values = pd.to_numeric(frame["value"], errors="coerce") / cfg.divisor
+        result = pd.Series(values.to_numpy(), index=pd.DatetimeIndex(dates), name=cfg.fred)
+        result = result[~result.index.isna()].dropna().sort_index()
+        result = result[~result.index.duplicated(keep="last")]
+    except (ValueError, KeyError, TypeError):
+        raise FredDataError(f"FRED returned unexpected observation data for {cfg.fred}.") from None
+
+    if result.empty:
+        raise FredDataError(f"No published observations for {cfg.fred}.")
+    return result
+
+
+def fetch_latest_h41_deposits(api_key):
+    """Latest common published Wednesday values (billions of USD), via FRED API."""
+    tga = fetch_recent_fred_series(REGISTRY["tga"], api_key)
+    other = fetch_recent_fred_series(REGISTRY["other_deposits"], api_key)
     aligned = pd.concat([tga, other], axis=1, join="inner").dropna().sort_index()
     if aligned.empty:
-        raise ValueError("No common H.4.1 observation.")
+        raise FredDataError("No common H.4.1 observation date was returned.")
     latest = aligned.iloc[-1]
     return {
         "date": aligned.index[-1].date().isoformat(),
