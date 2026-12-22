@@ -25,6 +25,14 @@ Arrows illustrate selected funding relationships. Cash and collateral move in op
 - [OFR Repo Dashboard — Tri-party, DVP and GCF](https://veridelisi.streamlit.app/Repo2)
 - [NY Fed Primary Dealer Repo and Reverse Repo Dashboard](https://veridelisi.streamlit.app/Repo)
 
+**VeriDelisi research articles**
+
+- [Fed Conducts a Repurchase Agreement (Repo) and Reverse Repo with Primary Dealers](https://veridelisi.substack.com/p/fed-conducts-a-repurchase-agreement)
+- [Understanding the Structure of the Repo Market](https://veridelisi.substack.com/p/understanding-the-structure-of-the)
+- [Primary Dealers’ Power in Repo Market](https://veridelisi.substack.com/p/primary-dealers-power-in-repo-market)
+- [Repo Market Visualized, How Does It Work?](https://veridelisi.substack.com/p/repo-market-visualized-how-does-it)
+- [Understanding the Volume of the Repo Market](https://veridelisi.substack.com/p/understanding-the-volume-of-the-repo)
+
 **New York Fed · Liberty Street Economics**
 
 - [The Role of Repos in Monetary Policy Implementation](https://libertystreeteconomics.newyorkfed.org/2026/09/the-role-of-repos-in-monetary-policy-implementation/) — September 30, 2026
