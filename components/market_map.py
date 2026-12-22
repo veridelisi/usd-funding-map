@@ -112,13 +112,16 @@ def draw_map(selected):
     svg.append('<filter id="muted" x="-15%" y="-35%" width="130%" height="170%"><feGaussianBlur stdDeviation="1.6"/></filter>')
     svg.append('<marker id="indirect" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#438675"/></marker>')
     svg.append('<marker id="context" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L8 4 L0 8 Z" fill="#87918d"/></marker></defs>')
-    for x,w,title,sub in [(10,320,"FEDERAL RESERVE","Balance sheet"),
-                           (350,610,"ONSHORE ENTITIES","U.S. dollar funding market"),
-                           (980,280,"OFFSHORE ENTITIES","International markets")]:
+    # One dollar-funding market contains both its onshore and offshore sectors.
+    for x,w,sub in [(10,320,"Balance sheet"),
+                    (350,610,"Onshore entities"),
+                    (980,280,"Offshore entities")]:
         svg.append(box(x,15,w,1110))
+        svg.append(label(x+w/2,88,[sub],14,600))
+    for x,w,title in [(10,320,"FEDERAL RESERVE"),
+                      (350,910,"U.S. DOLLAR FUNDING MARKET")]:
         svg.append(box(x,15,w,48,"#344b52","#344b52"))
         svg.append(label(x+w/2,46,[title],18,700,"#ffffff"))
-        svg.append(label(x+w/2,88,[sub],14,600))
     svg.append(box(25,105,145,1000,"#fff"))
     svg.append(box(175,105,150,1000,"#fff"))
     svg.append(label(97,126,["Assets"],16,700))

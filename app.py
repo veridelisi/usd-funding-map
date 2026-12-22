@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 from components.styles import render_header, render_footer
-from components.market_map import draw_map  # centered reserve funding arrowheads
+from components.market_map import draw_map  # shared dollar funding market heading
 from sections.registry import SECTIONS
 
 render_header()

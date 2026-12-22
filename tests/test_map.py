@@ -23,6 +23,21 @@ class MapTests(unittest.TestCase):
                 self.assertTrue(svg.tag.endswith("svg"))
                 self.assertEqual(svg.attrib["viewBox"], "0 0 1280 1140")
 
+    def test_market_header_spans_both_sectors(self):
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        for section in [None, *SECTIONS]:
+            with self.subTest(section=section):
+                svg = ET.fromstring(draw_map(section))
+                headings = {node.text: node for node in svg.findall(".//svg:text", ns)}
+                self.assertEqual(headings["FEDERAL RESERVE"].get("x"), "170.0")
+                self.assertEqual(headings["U.S. DOLLAR FUNDING MARKET"].get("x"), "805.0")
+                self.assertEqual(headings["Onshore entities"].get("x"), "655.0")
+                self.assertEqual(headings["Offshore entities"].get("x"), "1120.0")
+                bars = [r for r in svg.findall(".//svg:rect", ns)
+                        if r.get("fill") == "#344b52" and r.get("y") == "15"]
+                self.assertEqual([(r.get("x"), r.get("width")) for r in bars],
+                                 [("10", "320"), ("350", "910")])
+
     def test_initial_map_has_no_connections(self):
         svg = ET.fromstring(draw_map(None))
         ns = {"svg": "http://www.w3.org/2000/svg"}
