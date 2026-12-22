@@ -8,7 +8,7 @@ st.set_page_config(
 )
 
 from components.styles import render_header, render_footer
-from components.market_map import draw_map  # repo further reading — VeriDelisi articles
+from components.market_map import draw_map  # repo investor order and OFR entity categories
 from sections.registry import SECTIONS
 
 render_header()

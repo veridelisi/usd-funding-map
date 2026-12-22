@@ -92,8 +92,32 @@ REPO_ROUTES = [
     ([(1013,190),(950,190)], False),
 ]
 
+# Repo-specific ordering is based on OFR Brief 26-03, Figure 1 (H2 2025).
+# Gross outstanding = lending + borrowing; the report combines both MMF types.
+# Keep other views' node positions untouched because they have custom routes.
+def repo_display_nodes():
+    nodes = dict(NODES)
+    placements = {
+        "hedge": (550, 390, 200, "Hedge funds"),
+        "govmmf": (420, 480, 200, "Government money market funds"),
+        "primemmf": (670, 480, 200, "Prime money market funds"),
+        "ptf": (420, 560, 200, "Principal trading firms"),
+        "otherinv": (670, 560, 200, "Asset managers / other funds"),
+        "pension": (420, 640, 200, "Pension funds"),
+        "lender": (670, 640, 200, "Securities lenders"),
+        "corp": (420, 720, 200, "Corporates"),
+        "usofficial": (670, 720, 200, "FCBs, SWFs, supras"),
+        "retail": (420, 800, 200, "Retail investors"),
+        "dfmu": (670, 800, 200, "Financial market utilities"),
+    }
+    for key, (x, y, w, title) in placements.items():
+        nodes[key] = (x, y, w, 60, title, "Investors")
+    return nodes
+
+
 @lru_cache(maxsize=24)
 def draw_map(selected):
+    display_nodes = repo_display_nodes() if selected == "Repo Market" else NODES
     if selected is None:
         active = {}
         active_nodes = set(NODES)
@@ -101,7 +125,7 @@ def draw_map(selected):
         active = TRANSACTIONS if selected == "All relationships" else {selected: TRANSACTIONS[selected]}
         active_nodes = {n for _,pairs,_ in active.values() for pair in pairs for n in pair}
     if selected == "Repo Market":
-        active_nodes.update(key for key, (*_, group) in NODES.items()
+        active_nodes.update(key for key, (*_, group) in display_nodes.items()
                             if group in ("Intermediaries", "Investors", "Government"))
     if selected == "Fed Funds Market":
         active_nodes.update(("fhlb","gse","usbank","usbranch"))
@@ -192,7 +216,7 @@ def draw_map(selected):
             start = f' marker-start="url(#a{i})"' if both else ""
             opacity = ".45" if selected == "All relationships" else "1"
             svg.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round" opacity="{opacity}" marker-end="url(#a{i})"{start}/>')
-    for key,(x,y,w,h,title,group) in NODES.items():
+    for key,(x,y,w,h,title,group) in display_nodes.items():
         lit = key in active_nodes
         muted = selected in ("Fed Funds Market", "Repo Market", "Reserve balances", "Fed Reverse Repo", "Fed Repo") and not lit
         if muted:

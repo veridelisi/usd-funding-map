@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 from sections.registry import SECTIONS
 from components.transactions import TRANSACTIONS, NODES
-from components.market_map import draw_map
+from components.market_map import draw_map, repo_display_nodes
 
 
 class MapTests(unittest.TestCase):
@@ -37,6 +37,23 @@ class MapTests(unittest.TestCase):
                         if r.get("fill") == "#344b52" and r.get("y") == "15"]
                 self.assertEqual([(r.get("x"), r.get("width")) for r in bars],
                                  [("10", "320"), ("350", "910")])
+
+    def test_repo_investor_order_and_layout(self):
+        nodes = repo_display_nodes()
+        ordered = ["hedge", "govmmf", "primemmf", "ptf", "otherinv", "pension"]
+        self.assertEqual(sorted(ordered, key=lambda k: (nodes[k][1], nodes[k][0])), ordered)
+        investors = [n for n in nodes.values() if n[5] == "Investors"]
+        self.assertEqual(len(investors), 11)
+        for x, y, w, h, _, _ in investors:
+            self.assertTrue(390 <= x and x + w <= 910 and 350 <= y and y + h <= 880)
+        for i, a in enumerate(investors):
+            for b in investors[i+1:]:
+                self.assertTrue(a[0]+a[2]<=b[0] or b[0]+b[2]<=a[0]
+                                or a[1]+a[3]<=b[1] or b[1]+b[3]<=a[1])
+        self.assertNotIn("ptf", NODES)
+        self.assertNotIn("pension", NODES)
+        self.assertIn("Principal trading", draw_map("Repo Market"))
+        self.assertIn("Pension funds", draw_map("Repo Market"))
 
     def test_initial_map_has_no_connections(self):
         svg = ET.fromstring(draw_map(None))

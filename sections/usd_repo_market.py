@@ -11,7 +11,9 @@ A repurchase agreement exchanges securities for cash with an agreement to revers
 
 - **Dealers and banks** borrow and lend cash against securities. Dealers also finance inventories and intermediate between cash investors and leveraged clients.
 - **Money market funds, securities lenders and other investors** can provide cash against collateral. Participation varies by market segment and mandate.
-- **Hedge funds** can borrow against securities to finance positions. **Foreign official institutions** can also participate in selected channels.
+- **Hedge funds** can borrow against securities to finance positions; principal trading firms, asset managers and pension funds also participate. **Foreign official institutions** can participate in selected channels.
+
+The Repo Market view places investor types with separately identifiable OFR gross outstanding figures toward the top: hedge funds, money market funds (combined), principal trading firms, asset managers/other funds, and pension funds. This ordering uses lending plus borrowing in H2 2025, from [OFR Brief 26-03, Figure 1](https://www.financialresearch.gov/briefs/files/OFRBrief-26-03-who-participates-in-repo.pdf#page=2). The data are not a domestic-only breakdown or daily transaction volumes; the remaining investor types are not ranked separately.
 - **The Federal Reserve** can provide cash through repo operations to eligible counterparties. Standing repo and reverse repo facilities have separate eligibility rules and are shown in their own map views.
 
 ### How to read the arrows
