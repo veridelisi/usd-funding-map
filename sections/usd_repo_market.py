@@ -36,6 +36,7 @@ Gara Afonso, Jun-Davinci Choi, Gonzalo Cisternas and Will Riordan.
 **Office of Financial Research (OFR)**
 
 - [Who Participates in Repo?](https://www.financialresearch.gov/briefs/files/OFRBrief-26-03-who-participates-in-repo.pdf)
+- [Repo Transaction Volumes by Venue (OFR Market Digest)](https://www.financialresearch.gov/short-term-funding-monitor/market-digests/volume/chart-26/)
 - [U.S. Repo Markets Data Release](https://www.financialresearch.gov/short-term-funding-monitor/datasets/repo/)
 - [Non-centrally Cleared Bilateral Repo Data](https://www.financialresearch.gov/data/collections/non-centrally-cleared-bilateral-repo-data/)
 
@@ -54,7 +55,7 @@ def load_repo_snapshot():
 
 
 def render_repo_data():
-    st.markdown("### Latest published repo indicators")
+    st.markdown("### Latest published repo transaction volumes")
     try:
         with st.spinner("Loading the latest OFR repo data…"):
             data = load_repo_snapshot()
@@ -66,16 +67,13 @@ def render_repo_data():
             for col, label in zip(cols, ("Tri-party", "DVP", "GCF")):
                 col.metric(label, f'{data[label]["trillion"]:.2f}T USD')
             total = sum(item["trillion"] for item in data.values())
-            cols[3].metric("Repo2 sum", f"{total:.2f}T USD")
-            st.caption("Latest observation dates: " + " · ".join(
-                f'{label}: {item["date"]}' for label, item in data.items()
-            ))
-        st.caption("Matches VeriDelisi Repo2: Tri-party and GCF are daily transaction volumes; "
-                   "DVP is outstanding principal. The sum combines flow and stock measures on "
-                   "potentially different dates; it is not the total outstanding size of the U.S. repo market. "
-                   "Preliminary data; non-centrally cleared bilateral repo is not included.")
+            cols[3].metric("Total daily volume", f"{total:.2f}T USD")
+            st.caption(f'Latest common observation date: {data["Tri-party"]["date"]}')
+        st.caption("Daily transaction volumes, not outstanding balances. OFR Market Digest chart 26; "
+                   "tri-party excludes transactions with the Federal Reserve. Preliminary data. "
+                   "The total covers these three venues only and excludes non-centrally cleared bilateral repo.")
     st.markdown("[VeriDelisi OFR Repo Dashboard](https://veridelisi.streamlit.app/Repo2) · "
-                "[OFR Short-term Funding Monitor](https://www.financialresearch.gov/short-term-funding-monitor/datasets/repo/)")
+                "[OFR — Repo Transaction Volumes by Venue](https://www.financialresearch.gov/short-term-funding-monitor/market-digests/volume/chart-26/)")
 
 
 def render():
