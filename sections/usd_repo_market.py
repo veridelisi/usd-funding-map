@@ -1,4 +1,5 @@
 """Repo Market section."""
+import streamlit as st
 from components.market_section import render_market
 
 EXPLANATION = """
@@ -18,6 +19,11 @@ A repurchase agreement exchanges securities for cash with an agreement to revers
 Arrows illustrate selected funding relationships. Cash and collateral move in opposite directions at inception and reverse at maturity. Access and clearing arrangements differ across bilateral and tri-party markets.
 
 ### Further reading
+
+**VeriDelisi research dashboards**
+
+- [OFR Repo Dashboard — Tri-party, DVP and GCF](https://veridelisi.streamlit.app/Repo2)
+- [NY Fed Primary Dealer Repo and Reverse Repo Dashboard](https://veridelisi.streamlit.app/Repo)
 
 **New York Fed · Liberty Street Economics**
 
@@ -41,5 +47,36 @@ Gara Afonso, Jun-Davinci Choi, Gonzalo Cisternas and Will Riordan.
 
 """
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_repo_snapshot():
+    from services.repo_data import fetch_repo_snapshot
+    return fetch_repo_snapshot()
+
+
+def render_repo_data():
+    st.markdown("### Latest published repo indicators")
+    try:
+        with st.spinner("Loading the latest OFR repo data…"):
+            data = load_repo_snapshot()
+    except Exception:
+        st.warning("OFR repo data could not be loaded. Please try again later.")
+    else:
+        with st.container(border=True):
+            cols = st.columns(4)
+            for col, label in zip(cols, ("Tri-party", "DVP", "GCF")):
+                col.metric(label, f'{data[label]["trillion"]:.2f}T USD')
+            total = sum(item["trillion"] for item in data.values())
+            cols[3].metric("Repo2 sum", f"{total:.2f}T USD")
+            st.caption("Latest observation dates: " + " · ".join(
+                f'{label}: {item["date"]}' for label, item in data.items()
+            ))
+        st.caption("Matches VeriDelisi Repo2: Tri-party and GCF are daily transaction volumes; "
+                   "DVP is outstanding principal. The sum combines flow and stock measures on "
+                   "potentially different dates; it is not the total outstanding size of the U.S. repo market. "
+                   "Preliminary data; non-centrally cleared bilateral repo is not included.")
+    st.markdown("[VeriDelisi OFR Repo Dashboard](https://veridelisi.streamlit.app/Repo2) · "
+                "[OFR Short-term Funding Monitor](https://www.financialresearch.gov/short-term-funding-monitor/datasets/repo/)")
+
+
 def render():
-    render_market("Repo Market", EXPLANATION)
+    render_market("Repo Market", EXPLANATION, render_repo_data)
